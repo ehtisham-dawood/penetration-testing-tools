@@ -2,12 +2,13 @@
 
 Free, dependency-free Python helper tools by **Ehtisham Dawood**, Penetration Tester (Islamabad, Pakistan), for **defensive security and authorised penetration testing**. Each tool uses only the Python 3 standard library — no installation required.
 
-> ⚠️ **Authorised use only:** Use these tools only on systems and domains you own or have explicit written permission to test. Unauthorised scanning or testing may be illegal. You are responsible for ensuring your use is lawful and within scope.
+> ⚠️ **Authorised use only:** Use these tools only on systems, domains, apps and devices you own or have explicit written permission to test. Unauthorised scanning or testing may be illegal. You are responsible for ensuring your use is lawful and within scope.
 
 ## Requirements
 
 - Python 3.8 or newer
 - No third-party packages
+- Optional: `adb` (Android platform-tools) for the mobile checker's device checks
 
 ## Tools
 
@@ -50,6 +51,19 @@ python3 cvss_calculator.py "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
 python3 cvss_calculator.py --json "AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
 python3 cvss_calculator.py   # interactive prompts
 ```
+
+### 5. Mobile Pentest Checker — `mobile_pentest_checker.py`
+
+One-run Android checks. Scans an APK (no decompiler needed) for hardcoded secrets — API keys, AWS keys, JWTs, passwords and Firebase keys/endpoints, with values masked in the output — plus root-detection, emulator-detection and SSL-pinning indicators. It then runs read-only adb device checks (Android version/model, build tags, debuggable/secure flags, SELinux mode, su binaries and root-management packages) when a device is connected. Indicators are leads for manual review, not proof: obfuscation or native code can hide a check, and a Firebase key/URL in an APK is normal — what matters is the Firebase security rules and API-key restrictions.
+
+```bash
+python3 mobile_pentest_checker.py app.apk
+python3 mobile_pentest_checker.py app.apk --skip-adb
+python3 mobile_pentest_checker.py --adb-only
+python3 mobile_pentest_checker.py app.apk --json
+```
+
+Use only on apps and devices you own or have explicit written permission to test.
 
 ## Author
 
